@@ -52,7 +52,7 @@ async function createUser(req, res) {
         if (error) return res.status(400).json({ message: error.message })
 
         // Création du token JWT
-        const token = jwt.sign({ id: data.id, email: data.email },SECRET,{ expiresIn: "7d" })
+        const token = jwt.sign({ id: data.id, email: data.email, pseudo: data.pseudo },SECRET,{ expiresIn: "7d" })
 
         res.status(201).json({ message: "Utilisateur créé", token: token, user: data })
 
@@ -89,7 +89,7 @@ async function Login(req, res) {
         }
 
         // Création du token JWT
-        const token = jwt.sign({ id: user.id, email: user.email },SECRET,{ expiresIn: "7d" })
+        const token = jwt.sign({ id: user.id, email: user.email, pseudo: user.pseudo },SECRET,{ expiresIn: "7d" })
 
         res.json({
             message: "Connexion réussie",
@@ -107,7 +107,18 @@ async function Login(req, res) {
 }
 
 
+// retourne l'utilisateur connecté
+async function getUser(req, res) {
+    try {
+        const user = req.user
+        res.json(user)
+    } catch (err) {
+        res.status(500).json({ message: err.message })
+    }
+}
+
 module.exports = {
     createUser,
-    Login
+    Login,
+    getUser
 }

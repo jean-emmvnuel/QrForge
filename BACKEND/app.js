@@ -7,6 +7,10 @@ app.use(express.static("public"));
 app.use(express.json());
 
 app.get("/", (req, res) => {
+    res.redirect("/api");
+});
+
+app.get("/api", (req, res) => {
     res.sendFile(__dirname + "/index.html");
 });
 

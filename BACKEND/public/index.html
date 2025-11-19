@@ -48,6 +48,10 @@
                     <span class="w-16 text-[10px] font-bold uppercase text-green-600 bg-green-100 px-1 py-0.5 rounded mr-2 text-center">POST</span>
                     Se connecter
                 </a>
+                <a href="#get-users-me" class="flex items-center px-2 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-indigo-600 group">
+                    <span class="w-16 text-[10px] font-bold uppercase text-blue-600 bg-blue-100 px-1 py-0.5 rounded mr-2 text-center">GET</span>
+                    Infos utilisateur
+                </a>
                 <!-- <a href="#put-users" class="flex items-center px-2 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-indigo-600 group"> -->
                     <!-- <span class="w-16 text-[10px] font-bold uppercase text-orange-600 bg-orange-100 px-1 py-0.5 rounded mr-2 text-center">PUT</span> -->
                     <!-- Mettre à jour -->
@@ -67,7 +71,7 @@
                     Bienvenue sur la documentation de l'API de l'application QrForge. L'URL de base pour toutes les requêtes est :
                 </p>
                 <div class="bg-gray-800 text-gray-200 p-3 rounded-lg font-mono text-sm inline-block">
-                    https://api.mondomaine.com/api
+                    https://qrforge.onrender.com/api
                 </div>
                 <div class="mt-6 p-4 bg-blue-50 border-l-4 border-blue-500 text-blue-700">
                     <p class="font-bold">Authentification</p>
@@ -205,6 +209,27 @@
                     </div>
                 </div>
 
+            </div>
+
+            <div id="get-users-me" class="mb-16 scroll-mt-20">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-blue-600 text-white px-3 py-1 rounded-md font-bold text-sm tracking-wide">GET</span>
+                    <h3 class="text-2xl font-semibold text-gray-800">/users/me</h3>
+                </div>
+                <p class="text-gray-600 mb-6">Retourne les informations de l'utilisateur connecté.</p>
+
+                <div>
+                    <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Réponse <span class="text-green-600 ml-2">(200 OK)</span></h4>
+                    <div class="bg-code rounded-lg overflow-hidden shadow-lg">
+                        <pre class="p-4 text-sm text-green-400 overflow-x-auto"><code>{
+    "id": 3,
+    "email": "emmanuel2ndc6@gmail.com",
+    "pseudo": "mvn.ou__off",
+    "iat": 1763583563,
+    "exp": 1764188363
+}</code></pre>
+                    </div>
+                </div>
             </div>
 
             <!-- <div id="put-users" class="mb-16 scroll-mt-20"> -->
