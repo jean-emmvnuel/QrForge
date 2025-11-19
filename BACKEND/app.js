@@ -1,14 +1,16 @@
 const express = require("express");
 const app = express();
-
+const userRoute = require("./routes/userRoute");
+// const userAuth = require("./middleware/userAuth");
 //middleware
 app.use(express.static("public"));
+app.use(express.json());
 
 app.get("/", (req, res) => {
     res.sendFile(__dirname + "/index.html");
 });
 
-app.get("/users", userAuth)
+app.use("/api/users", userRoute);
 
 
 

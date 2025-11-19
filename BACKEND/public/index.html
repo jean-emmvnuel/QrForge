@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Documentation API REST</title>
+    <title>Documentation API REST QrForge</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -31,27 +31,31 @@
 
         <aside class="w-full md:w-64 bg-white border-r border-gray-200 flex-shrink-0 md:h-screen md:sticky md:top-0 overflow-y-auto">
             <div class="p-6 border-b border-gray-100">
-                <h1 class="text-2xl font-bold text-indigo-600">MyAPI <span class="text-gray-400 text-sm font-normal">v1.0</span></h1>
+                <h1 class="text-2xl font-bold text-indigo-600">QrForge API <span class="text-gray-400 text-sm font-normal">v1.0</span></h1>
             </div>
             <nav class="p-4 space-y-1">
                 <p class="px-2 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Utilisateurs</p>
                 
-                <a href="#get-users" class="flex items-center px-2 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-indigo-600 group">
-                    <span class="w-16 text-[10px] font-bold uppercase text-blue-600 bg-blue-100 px-1 py-0.5 rounded mr-2 text-center">GET</span>
-                    Lister les utilisateurs
-                </a>
-                <a href="#post-users" class="flex items-center px-2 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-indigo-600 group">
+                <!-- <a href="#get-users" class="flex items-center px-2 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-indigo-600 group"> -->
+                    <!-- <span class="w-16 text-[10px] font-bold uppercase text-blue-600 bg-blue-100 px-1 py-0.5 rounded mr-2 text-center">GET</span> -->
+                    <!-- Lister les utilisateurs -->
+                <!-- </a> -->
+                <a href="#post-users-signup" class="flex items-center px-2 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-indigo-600 group">
                     <span class="w-16 text-[10px] font-bold uppercase text-green-600 bg-green-100 px-1 py-0.5 rounded mr-2 text-center">POST</span>
                     Créer un utilisateur
                 </a>
-                <a href="#put-users" class="flex items-center px-2 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-indigo-600 group">
-                    <span class="w-16 text-[10px] font-bold uppercase text-orange-600 bg-orange-100 px-1 py-0.5 rounded mr-2 text-center">PUT</span>
-                    Mettre à jour
+                <a href="#post-users-login" class="flex items-center px-2 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-indigo-600 group">
+                    <span class="w-16 text-[10px] font-bold uppercase text-green-600 bg-green-100 px-1 py-0.5 rounded mr-2 text-center">POST</span>
+                    Se connecter
                 </a>
-                <a href="#delete-users" class="flex items-center px-2 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-indigo-600 group">
-                    <span class="w-16 text-[10px] font-bold uppercase text-red-600 bg-red-100 px-1 py-0.5 rounded mr-2 text-center">DEL</span>
-                    Supprimer
-                </a>
+                <!-- <a href="#put-users" class="flex items-center px-2 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-indigo-600 group"> -->
+                    <!-- <span class="w-16 text-[10px] font-bold uppercase text-orange-600 bg-orange-100 px-1 py-0.5 rounded mr-2 text-center">PUT</span> -->
+                    <!-- Mettre à jour -->
+                <!-- </a> -->
+                <!-- <a href="#delete-users" class="flex items-center px-2 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-indigo-600 group"> -->
+                    <!-- <span class="w-16 text-[10px] font-bold uppercase text-red-600 bg-red-100 px-1 py-0.5 rounded mr-2 text-center">DEL</span> -->
+                    <!-- Supprimer -->
+                <!-- </a> -->
             </nav>
         </aside>
 
@@ -60,10 +64,10 @@
             <section class="mb-12">
                 <h2 class="text-3xl font-bold mb-4">Introduction</h2>
                 <p class="text-gray-600 mb-4">
-                    Bienvenue sur la documentation de l'API. L'URL de base pour toutes les requêtes est :
+                    Bienvenue sur la documentation de l'API de l'application QrForge. L'URL de base pour toutes les requêtes est :
                 </p>
                 <div class="bg-gray-800 text-gray-200 p-3 rounded-lg font-mono text-sm inline-block">
-                    https://api.mondomaine.com/v1
+                    https://api.mondomaine.com/api
                 </div>
                 <div class="mt-6 p-4 bg-blue-50 border-l-4 border-blue-500 text-blue-700">
                     <p class="font-bold">Authentification</p>
@@ -73,82 +77,80 @@
 
             <hr class="border-gray-200 mb-12">
 
-            <div id="get-users" class="mb-16 scroll-mt-20">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="bg-blue-600 text-white px-3 py-1 rounded-md font-bold text-sm tracking-wide">GET</span>
-                    <h3 class="text-2xl font-semibold text-gray-800">/users</h3>
-                </div>
-                <p class="text-gray-600 mb-6">Récupère une liste paginée de tous les utilisateurs enregistrés.</p>
+            <!-- <div id="get-users" class="mb-16 scroll-mt-20"> -->
+                <!-- <div class="flex items-center gap-3 mb-4"> -->
+                    <!-- <span class="bg-blue-600 text-white px-3 py-1 rounded-md font-bold text-sm tracking-wide">GET</span> -->
+                    <!-- <h3 class="text-2xl font-semibold text-gray-800">/users</h3> -->
+                <!-- </div> -->
+                <!-- <p class="text-gray-600 mb-6">Récupère une liste paginée de tous les utilisateurs enregistrés.</p> -->
 
-                <div class="mb-6">
-                    <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Paramètres de requête (Query Params)</h4>
-                    <div class="overflow-x-auto border rounded-lg">
-                        <table class="min-w-full divide-y divide-gray-200">
-                            <thead class="bg-gray-50">
-                                tr
-                                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Champ</th>
-                                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
-                                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Requis</th>
-                                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Description</th>
-                                </tr>
-                            </thead>
-                            <tbody class="bg-white divide-y divide-gray-200 text-sm">
-                                <tr>
-                                    <td class="px-4 py-2 font-mono text-indigo-600">page</td>
-                                    <td class="px-4 py-2 text-gray-500">integer</td>
-                                    <td class="px-4 py-2 text-gray-400">Non</td>
-                                    <td class="px-4 py-2 text-gray-600">Numéro de la page (défaut: 1)</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-4 py-2 font-mono text-indigo-600">limit</td>
-                                    <td class="px-4 py-2 text-gray-500">integer</td>
-                                    <td class="px-4 py-2 text-gray-400">Non</td>
-                                    <td class="px-4 py-2 text-gray-600">Nombre d'éléments par page (défaut: 10)</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                <!-- <div class="mb-6"> -->
+                    <!-- <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Paramètres de requête (Query Params)</h4> -->
+                    <!-- <div class="overflow-x-auto border rounded-lg"> -->
+                        <!-- <table class="min-w-full divide-y divide-gray-200"> -->
+                            <!-- <thead class="bg-gray-50"> -->
+                                <!-- tr -->
+                                    <!-- <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Champ</th> -->
+                                    <!-- <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Type</th> -->
+                                    <!-- <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Requis</th> -->
+                                    <!-- <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Description</th> -->
+                                <!-- </tr> -->
+                            <!-- </thead> -->
+                            <!-- <tbody class="bg-white divide-y divide-gray-200 text-sm"> -->
+                                <!-- <tr> -->
+                                    <!-- <td class="px-4 py-2 font-mono text-indigo-600">page</td> -->
+                                    <!-- <td class="px-4 py-2 text-gray-500">integer</td> -->
+                                    <!-- <td class="px-4 py-2 text-gray-400">Non</td> -->
+                                    <!-- <td class="px-4 py-2 text-gray-600">Numéro de la page (défaut: 1)</td> -->
+                                <!-- </tr> -->
+                                <!-- <tr> -->
+                                    <!-- <td class="px-4 py-2 font-mono text-indigo-600">limit</td> -->
+                                    <!-- <td class="px-4 py-2 text-gray-500">integer</td> -->
+                                    <!-- <td class="px-4 py-2 text-gray-400">Non</td> -->
+                                    <!-- <td class="px-4 py-2 text-gray-600">Nombre d'éléments par page (défaut: 10)</td> -->
+                                <!-- </tr> -->
+                            <!-- </tbody> -->
+                        <!-- </table> -->
+                    <!-- </div> -->
+                <!-- </div> -->
 
-                <div>
-                    <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Réponse <span class="text-green-600 ml-2">(200 OK)</span></h4>
-                    <div class="bg-code rounded-lg overflow-hidden shadow-lg">
-                        <div class="flex justify-between px-4 py-2 bg-gray-800 border-b border-gray-700 text-xs text-gray-400">
-                            <span>application/json</span>
-                            <span>21ms</span>
-                        </div>
-                        <pre class="p-4 text-sm text-green-400 overflow-x-auto"><code>{
-  "data": [
+                <!-- <div> -->
+                    <!-- <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Réponse <span class="text-green-600 ml-2">(200 OK)</span></h4> -->
+                    <!-- <div class="bg-code rounded-lg overflow-hidden shadow-lg"> -->
+                        <!-- <div class="flex justify-between px-4 py-2 bg-gray-800 border-b border-gray-700 text-xs text-gray-400"> -->
+                            <!-- <span>application/json</span> -->
+                            <!-- <span>21ms</span> -->
+                        <!-- </div> -->
+                        <!-- <pre class="p-4 text-sm text-green-400 overflow-x-auto"><code>{ -->
+"data": [
     {
-      "id": 1,
-      "name": "Jean Dupont",
-      "email": "jean@example.com",
-      "role": "admin"
+    <!-- "pseudo" : "Jean-emmvnuel", -->
+    <!-- "email" : "emmanuelahossi667@gmail.com", -->
+    <!-- "password" : "QrForge1@", -->
+    <!-- "confirmPassword" : "QrForge1@" -->
     }
-  ],
-  "meta": {
-    "page": 1,
-    "total": 150
-  }
-}</code></pre>
-                    </div>
-                </div>
-            </div>
+  ]
+<!-- }</code></pre> -->
+                    <!-- </div> -->
+                <!-- </div> -->
+            <!-- </div> -->
 
-            <div id="post-users" class="mb-16 scroll-mt-20">
+            <div id="post-users-signup" class="mb-16 scroll-mt-20">
                 <div class="flex items-center gap-3 mb-4">
                     <span class="bg-green-600 text-white px-3 py-1 rounded-md font-bold text-sm tracking-wide">POST</span>
-                    <h3 class="text-2xl font-semibold text-gray-800">/users</h3>
+                    <h3 class="text-2xl font-semibold text-gray-800">/users/signup</h3>
                 </div>
                 <p class="text-gray-600 mb-6">Crée un nouvel utilisateur dans le système.</p>
 
                 <div class="mb-6">
                     <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Corps de la requête (Body)</h4>
                     <div class="bg-code rounded-lg overflow-hidden shadow-lg">
-                        <pre class="p-4 text-sm text-blue-300 overflow-x-auto"><code>{
-  "name": "Alice Martin",
-  "email": "alice@example.com",
-  "password": "securePassword123"
+                        <pre class="p-4 text-sm text-blue-300 overflow-x-auto"><code>
+{
+    "pseudo" : "mvn.ou__off",
+    "email" : "emmanuel2ndc6@gmail.com",
+    "password" : "QrForge1@",
+    "confirmPassword" : "QrForge1@"
 }</code></pre>
                     </div>
                 </div>
@@ -157,48 +159,91 @@
                     <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Réponse <span class="text-green-600 ml-2">(201 Created)</span></h4>
                     <div class="bg-code rounded-lg overflow-hidden shadow-lg">
                         <pre class="p-4 text-sm text-green-400 overflow-x-auto"><code>{
-  "message": "Utilisateur créé avec succès",
-  "id": 42
+    "message": "Utilisateur créé",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiZW1haWwiOiJlbW1hbnVlbDJuZGM2QGdtYWlsLmNvbSIsImlhdCI6MTc2MzU4MzU2MywiZXhwIjoxNzY0MTg4MzYzfQ.9Q7aLV9vhuWd4Envu7eU6Ttbtx_4M02L0hbBY4x2bjM",
+    "user": {
+        "id": 3,
+        "pseudo": "mvn.ou__off",
+        "email": "emmanuel2ndc6@gmail.com",
+        "password": "$2b$10$VOLGSIrMq.CL1tBpGdpc2OORtBq7XAO2IzDfpv9qEb58w5PbzXTqO",
+        "created_at": "2025-11-19T20:19:23.482198+00:00"
+    }
 }</code></pre>
                     </div>
                 </div>
             </div>
 
-            <div id="put-users" class="mb-16 scroll-mt-20">
+            <div id="post-users-login" class="mb-16 scroll-mt-20">
                 <div class="flex items-center gap-3 mb-4">
-                    <span class="bg-orange-500 text-white px-3 py-1 rounded-md font-bold text-sm tracking-wide">PUT</span>
-                    <h3 class="text-2xl font-semibold text-gray-800">/users/{id}</h3>
+                    <span class="bg-green-600 text-white px-3 py-1 rounded-md font-bold text-sm tracking-wide">POST</span>
+                    <h3 class="text-2xl font-semibold text-gray-800">/users/login</h3>
                 </div>
-                <p class="text-gray-600 mb-6">Met à jour les informations d'un utilisateur existant.</p>
-                
-                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
-                    <p class="text-yellow-700 text-sm">Vous devez fournir tous les champs, même ceux qui ne changent pas.</p>
-                </div>
+                <p class="text-gray-600 mb-6">Connexion d'un utilisateur.</p>
 
                 <div class="mb-6">
-                    <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Corps de la requête</h4>
+                    <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Corps de la requête (Body)</h4>
                     <div class="bg-code rounded-lg overflow-hidden shadow-lg">
                         <pre class="p-4 text-sm text-blue-300 overflow-x-auto"><code>{
-  "name": "Alice Martin-Durand",
-  "email": "alice.new@example.com",
-  "role": "editor"
+    "email" : "emmanuelahossi667@gmail.com",
+    "password" : "QrForge1@"
 }</code></pre>
                     </div>
                 </div>
+
+                <div>
+                    <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Réponse <span class="text-green-600 ml-2">(200 OK)</span></h4>
+                    <div class="bg-code rounded-lg overflow-hidden shadow-lg">
+                        <pre class="p-4 text-sm text-green-400 overflow-x-auto"><code>{
+    "message": "Connexion reussie",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiZW1haWwiOiJlbW1hbnVlbDJuZGM2QGdtYWlsLmNvbSIsImlhdCI6MTc2MzU4MzU2MywiZXhwIjoxNzY0MTg4MzYzfQ.9Q7aLV9vhuWd4Envu7eU6Ttbtx_4M02L0hbBY4x2bjM",
+    "user": {
+        "id": 3,
+        "pseudo": "mvn.ou__off",
+        "email": "emmanuel2ndc6@gmail.com"
+    }
+}</code></pre>
+                    </div>
+                </div>
+
             </div>
 
-            <div id="delete-users" class="mb-16 scroll-mt-20">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="bg-red-600 text-white px-3 py-1 rounded-md font-bold text-sm tracking-wide">DELETE</span>
-                    <h3 class="text-2xl font-semibold text-gray-800">/users/{id}</h3>
-                </div>
-                <p class="text-gray-600 mb-6">Supprime définitivement un utilisateur.</p>
-                
-                 <div>
-                    <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Réponse <span class="text-gray-600 ml-2">(204 No Content)</span></h4>
-                    <p class="text-sm text-gray-500 italic">Aucun contenu n'est retourné en cas de succès.</p>
-                </div>
-            </div>
+            <!-- <div id="put-users" class="mb-16 scroll-mt-20"> -->
+                <!-- <div class="flex items-center gap-3 mb-4"> -->
+                    <!-- <span class="bg-orange-500 text-white px-3 py-1 rounded-md font-bold text-sm tracking-wide">PUT</span> -->
+                    <!-- <h3 class="text-2xl font-semibold text-gray-800">/users/{id}</h3> -->
+                <!-- </div> -->
+                <!-- <p class="text-gray-600 mb-6">Met à jour les informations d'un utilisateur existant.</p> -->
+<!--                  -->
+                <!-- <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6"> -->
+                    <!-- <p class="text-yellow-700 text-sm">Vous devez fournir tous les champs, même ceux qui ne changent pas.</p> -->
+                <!-- </div> -->
+
+                <!-- <div class="mb-6"> -->
+                    <!-- <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Corps de la requête</h4> -->
+                    <!-- <div class="bg-code rounded-lg overflow-hidden shadow-lg"> -->
+                        <!-- <pre class="p-4 text-sm text-blue-300 overflow-x-auto"><code>{ -->
+  <!-- "name": "Alice Martin-Durand", -->
+  <!-- "email": "alice.new@example.com", -->
+  <!-- "role": "editor" -->
+<!-- }</code></pre> -->
+                    <!-- </div> -->
+                <!-- </div> -->
+            <!-- </div> -->
+
+            <!-- <div id="delete-users" class="mb-16 scroll-mt-20"> -->
+                <!-- <div class="flex items-center gap-3 mb-4"> -->
+                    <!-- <span class="bg-red-600 text-white px-3 py-1 rounded-md font-bold text-sm tracking-wide">DELETE</span> -->
+                    <!-- <h3 class="text-2xl font-semibold text-gray-800">/users/{id}</h3> -->
+                <!-- </div> -->
+                <!-- <p class="text-gray-600 mb-6">Supprime définitivement un utilisateur.</p> -->
+<!--                  -->
+                <!-- <div> -->
+                    <!-- <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Réponse <span class="text-gray-600 ml-2">(204 No Content)</span></h4> -->
+                    <!-- <p class="text-sm text-gray-500 italic">Aucun contenu n'est retourné en cas de succès.</p> -->
+                <!-- </div> -->
+            <!-- </div> -->
+            
+            <div></div>
 
         </main>
     </div>
